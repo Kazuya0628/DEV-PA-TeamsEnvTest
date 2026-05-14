@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pac --version)",
+      "Bash(echo \"Exit: $?\")",
+      "Bash(dotnet --version)",
+      "Bash(npm --version)",
+      "Bash(npm install *)",
+      "Bash(winget --version)",
+      "Bash(choco --version)",
+      "Bash(powershell.exe -Command \"winget --version\")",
+      "Bash(powershell.exe -Command \"winget install Microsoft.PowerAppsCLI --accept-package-agreements --accept-source-agreements\")",
+      "Bash(powershell.exe -Command \"Get-Command pac -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source\")",
+      "Bash(powershell.exe -Command \"where.exe pac\")",
+      "Bash(export PATH=\"$PATH:/c/Users/ka06288184/AppData/Local/Microsoft/PowerAppsCLI\")",
+      "Bash(cmd.exe /c \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd\" --version)",
+      "Bash(powershell.exe -Command \"pac --version\")",
+      "Bash(chmod +x /c/Users/ka06288184/bin/pac)",
+      "Bash(pac help *)",
+      "Bash(cmd.exe /c \"pac auth list\")",
+      "Bash(powershell.exe -Command \"pac auth list | Out-File -FilePath 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_auth.txt' -Encoding UTF8\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd auth list | Out-File -FilePath 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_auth.txt' -Encoding UTF8\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd env list | Out-File -FilePath 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_env.txt' -Encoding UTF8\")",
+      "Bash(iconv -f UTF-8 -t UTF-8)",
+      "Bash(powershell.exe -Command \"Get-Content 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_env.txt'\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd env list --filter '9250bdf2-9b84-4ab0-aca1-901b9cf0c25e' | Out-File 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_env2.txt' -Encoding UTF8\")",
+      "Bash(powershell.exe -Command \"Get-Content 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_env2.txt'\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd admin list --team-id '9250bdf2-9b84-4ab0-aca1-901b9cf0c25e'\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd admin list --type Teams | Out-File 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_teams_env.txt' -Encoding UTF8\")",
+      "Bash(powershell.exe -Command \"Get-Content 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_teams_env.txt'\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd admin list --type Teams | Out-File 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_admin_teams.txt' -Encoding UTF8\")",
+      "Bash(powershell.exe -Command \"Get-Content 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_admin_teams.txt'\")",
+      "Bash(powershell.exe -Command \"Get-Content 'C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Temp\\\\pac_admin_teams.txt' | Measure-Object -Line\")",
+      "Bash(powershell.exe -Command \"C:\\\\Users\\\\ka06288184\\\\AppData\\\\Local\\\\Microsoft\\\\PowerAppsCLI\\\\pac.cmd admin list --environment '9250bdf2-9b84-4ab0-aca1-901b9cf0c25e'\")",
+      "Bash(powershell.exe -Command ' *)"
+    ]
+  }
+}
