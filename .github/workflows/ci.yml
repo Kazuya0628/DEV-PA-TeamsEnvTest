@@ -524,8 +524,7 @@ jobs:
           Write-Host "  - Power Platform: $hasPowerPlatform"
 
           if (-not $hasNode -and -not $hasPwsh -and -not $hasPython -and -not $hasPowerPlatform) {
-            Write-Error "プロジェクト構成エラー: 有効な技術スタック (Node.js / PowerShell / Python / Power Platform) が1つも検出されませんでした。"
-            exit 1
+            Write-Host "::warning::技術スタックが検出されませんでした。ドキュメント/設定のみのリポジトリとして、ガバナンス検査のみで通過します。"
           }
 
           if ($hasPowerPlatform) {
@@ -560,8 +559,14 @@ jobs:
           try {
             $hasPkgLock = (Test-Path "package-lock.json") -or (Test-Path "../package-lock.json") -or (Test-Path "../../package-lock.json") -or ($env:GITHUB_WORKSPACE -and (Test-Path "$env:GITHUB_WORKSPACE/package-lock.json"))
             if (-not $hasPkgLock) {
-              Write-Error "Node.js プロジェクトには再現性担保のため 'package-lock.json' が必須です（ガイドライン 6.2節）。"
-              exit 1
+              $commitMsg0 = git log -1 --pretty=%B
+              $isSync0 = ($commitMsg0 -match 'chore: 組織標準ガバナンス資材' -or $env:GITHUB_HEAD_REF -eq 'chore/sync-org-governance')
+              if ($isSync0) {
+                Write-Host "::warning::package-lock.json が未整備です。同期PRではインストール時に生成します。マージ後に生成物をコミットしてください。"
+              } else {
+                Write-Error "Node.js プロジェクトには再現性担保のため 'package-lock.json' が必須です（ガイドライン 6.2節）。"
+                exit 1
+              }
             }
 
             # .nvmrc の浮動指定（lts/* 等）遮断 (#19)
@@ -620,13 +625,19 @@ jobs:
             Pop-Location
           }
 
-      - name: Setup Node.js
-        if: steps.detect.outputs.has_node == 'True'
+      - name: Setup Node.js (with npm cache)
+        if: steps.detect.outputs.has_node == 'True' && hashFiles('**/package-lock.json') != ''
         uses: actions/setup-node@v4
         with:
           node-version-file: '.nvmrc'
           cache: 'npm'
           cache-dependency-path: '**/package-lock.json'
+
+      - name: Setup Node.js (no lockfile yet)
+        if: steps.detect.outputs.has_node == 'True' && hashFiles('**/package-lock.json') == ''
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
 
       - name: Node.js 依存関係インストール
         if: steps.detect.outputs.has_node == 'True'
@@ -651,6 +662,14 @@ jobs:
           } elseif (Test-Path "package.json") {
             npm install --package-lock-only
             npm ci
+          } elseif ($nodeDir -ne "." -and (Test-Path "$nodeDir/package.json")) {
+            Push-Location $nodeDir
+            try {
+              npm install --package-lock-only
+              npm ci
+            } finally {
+              Pop-Location
+            }
           }
 
           # ワークスペース配下に node_modules がない場合、ルートの node_modules へのシンボリックリンクを作成 (Heft等の探索対策)
