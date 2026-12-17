@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
   geekfujiwara/CodeAppsDevelopmentStandard の最新版を upstream から同期する
 .DESCRIPTION
